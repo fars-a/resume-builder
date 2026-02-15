@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoResume | AI Resume Builder & ATS Analyzer</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-leaf"></i> EcoResume
+            </a>
+            <ul class="nav-links">
+                <li><a href="#" class="nav-link active" data-target="home">Home</a></li>
+                <li><a href="#" class="nav-link" data-target="builder">Resume Builder</a></li>
+                <li><a href="#" class="nav-link" data-target="analyzer">ATS Analyzer</a></li>
+            </ul>
+            <button class="btn btn-primary" onclick="scrollToSection('builder')">Get Started</button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="section hero-section active">
+            <div class="container hero-content">
+                <h1>Build Your <span class="highlight">Perfect Resume</span> with AI</h1>
+                <p>Create a professional resume in minutes using our AI-powered builder, or analyze your existing one for ATS compatibility.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary btn-lg" onclick="switchTab('builder')">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Build Resume
+                    </button>
+                    <button class="btn btn-secondary btn-lg" onclick="switchTab('analyzer')">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i> Analyze Score
+                    </button>
+                </div>
+            </div>
+            <div class="hero-bg-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+            </div>
+        </section>
+
+        <!-- Resume Builder Section -->
+        <section id="builder" class="section builder-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>AI Resume Builder</h2>
+                    <p>Describe your experience and let our AI craft your resume.</p>
+                </div>
+                
+                <div class="builder-layout">
+                    <div class="input-panel">
+                        <div class="form-group">
+                            <label for="userPrompt">Tell us about yourself</label>
+                            <textarea id="userPrompt" placeholder="E.g., I am a Marketing Manager with 5 years of experience in digital campaigns, SEO, and team leadership. I worked at TechCorp..."></textarea>
+                        </div>
+                        <button id="generateBtn" class="btn btn-primary">
+                            <i class="fa-solid fa-bolt"></i> Generate Resume
+                        </button>
+                    </div>
+
+                    <div class="preview-panel" id="resumePreview">
+                        <div class="empty-state">
+                            <i class="fa-regular fa-file-lines"></i>
+                            <p>Your generated resume will appear here.</p>
+                        </div>
+                        <!-- Resume Content will be injected here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ATS Analyzer Section -->
+        <section id="analyzer" class="section analyzer-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>ATS Score Analyzer</h2>
+                    <p>Optimize your resume for Applicant Tracking Systems.</p>
+                </div>
+
+                <div class="analyzer-layout">
+                    <div class="analyzer-inputs">
+                        <div class="form-group">
+                            <label for="resumeText">Paste Your Resume</label>
+                            <textarea id="resumeText" placeholder="Paste your full resume content here..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="jobDescription">Paste Job Description</label>
+                            <textarea id="jobDescription" placeholder="Paste the job description you are applying for..."></textarea>
+                        </div>
+                        <button id="analyzeBtn" class="btn btn-primary">
+                            <i class="fa-solid fa-check-double"></i> Analyze Match
+                        </button>
+                    </div>
+
+                    <div class="results-panel" id="analysisResults">
+                        <div class="empty-state">
+                            <i class="fa-solid fa-chart-pie"></i>
+                            <p>Analysis results will appear here.</p>
+                        </div>
+                        <!-- Results will be injected here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 EcoResume. Built with <i class="fa-solid fa-heart"></i> & Green Energy.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
