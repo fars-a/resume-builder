@@ -1,23 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EcoResume | AI Resume Builder & ATS Analyzer</title>
-    
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <!-- Styles -->
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    
+
     <!-- Navigation -->
     <nav class="navbar">
         <div class="container nav-container">
@@ -39,7 +41,8 @@
         <section id="home" class="section hero-section active">
             <div class="container hero-content">
                 <h1>Build Your <span class="highlight">Perfect Resume</span> with AI</h1>
-                <p>Create a professional resume in minutes using our AI-powered builder, or analyze your existing one for ATS compatibility.</p>
+                <p>Create a professional resume in minutes using our AI-powered builder, or analyze your existing one
+                    for ATS compatibility.</p>
                 <div class="hero-buttons">
                     <button class="btn btn-primary btn-lg" onclick="switchTab('builder')">
                         <i class="fa-solid fa-wand-magic-sparkles"></i> Build Resume
@@ -62,12 +65,38 @@
                     <h2>AI Resume Builder</h2>
                     <p>Describe your experience and let our AI craft your resume.</p>
                 </div>
-                
+
                 <div class="builder-layout">
+                    <div class="template-selection">
+                        <h3>Select a Template</h3>
+                        <div class="template-grid">
+                            <div class="template-card active" data-template="modern">
+                                <div class="template-preview modern-preview"></div>
+                                <span>Modern</span>
+                            </div>
+                            <div class="template-card" data-template="classic">
+                                <div class="template-preview classic-preview"></div>
+                                <span>Classic</span>
+                            </div>
+                            <div class="template-card" data-template="creative">
+                                <div class="template-preview creative-preview"></div>
+                                <span>Creative</span>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="input-panel">
-                        <div class="form-group">
-                            <label for="userPrompt">Tell us about yourself</label>
-                            <textarea id="userPrompt" placeholder="E.g., I am a Marketing Manager with 5 years of experience in digital campaigns, SEO, and team leadership. I worked at TechCorp..."></textarea>
+                        <div class="input-group-row">
+                            <div class="form-group">
+                                <label for="userPrompt">Tell us about yourself</label>
+                                <textarea id="userPrompt"
+                                    placeholder="E.g., I am a Marketing Manager with 5 years of experience..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="jobDescriptionInput">Job Description (Optional)</label>
+                                <textarea id="jobDescriptionInput"
+                                    placeholder="Paste the job description you are applying for to tailor your resume..."></textarea>
+                            </div>
                         </div>
                         <button id="generateBtn" class="btn btn-primary">
                             <i class="fa-solid fa-bolt"></i> Generate Resume
@@ -101,7 +130,8 @@
                         </div>
                         <div class="form-group">
                             <label for="jobDescription">Paste Job Description</label>
-                            <textarea id="jobDescription" placeholder="Paste the job description you are applying for..."></textarea>
+                            <textarea id="jobDescription"
+                                placeholder="Paste the job description you are applying for..."></textarea>
                         </div>
                         <button id="analyzeBtn" class="btn btn-primary">
                             <i class="fa-solid fa-check-double"></i> Analyze Match
@@ -128,4 +158,5 @@
 
     <script src="script.js"></script>
 </body>
+
 </html>

@@ -40,9 +40,23 @@ navLinks.forEach(link => {
 });
 
 // --- Resume Builder Logic (Mock AI) ---
+let selectedTemplate = 'modern';
+
+const templateCards = document.querySelectorAll('.template-card');
+templateCards.forEach(card => {
+    card.addEventListener('click', () => {
+        // Remove active class from all
+        templateCards.forEach(c => c.classList.remove('active'));
+        // Add active to clicked
+        card.classList.add('active');
+        selectedTemplate = card.getAttribute('data-template');
+    });
+});
+
 generateBtn.addEventListener('click', () => {
     const prompt = document.getElementById('userPrompt').value.trim();
-    
+    const jobDescription = document.getElementById('jobDescriptionInput').value.trim();
+
     if (!prompt) {
         alert('Please enter a description about yourself first.');
         return;
@@ -54,44 +68,102 @@ generateBtn.addEventListener('click', () => {
 
     // Simulate AI Delay
     setTimeout(() => {
-        const generatedResume = generateMockResume(prompt);
-        renderResume(generatedResume);
-        
+        const generatedResume = generateMockResume(prompt, jobDescription);
+        renderResume(generatedResume, selectedTemplate);
+
         // Reset Button
         generateBtn.innerHTML = '<i class="fa-solid fa-bolt"></i> Generate Resume';
         generateBtn.disabled = false;
     }, 1500);
 });
 
-function generateMockResume(prompt) {
-    // In a real app, this would call an API (OpenAI/Gemini)
-    // Here we parse simple keywords or just return a template with the prompt content
-    
+function generateMockResume(prompt, jd) {
+    // 1. Parse User Prompt (Heuristic based)
+
+    // Attempt to extract name (first 2-3 words if they look like a name, else generic)
+    // Heuristic: If prompt starts with "I am [Name]", extract it.
+    let name = "Alex Doe";
+    const nameMatch = prompt.match(/I am ([A-Z][a-z]+ [A-Z][a-z]+)/);
+    if (nameMatch) {
+        name = nameMatch[1];
+    }
+
+    // Attempt to extract Role
+    // Look for "as a [Role]" or "experience as [Role]"
+    let title = "Professional";
+    const roleMatch = prompt.match(/(?:as a|position of|title of) ([a-zA-Z\s]+?)(?:,|\.|with)/i);
+    if (roleMatch) {
+        title = capitalize(roleMatch[1].trim());
+    }
+
+    // Attempt to extract experience
+    let experience = [
+        {
+            role: title,
+            company: "Recent Company",
+            date: "2022 - Present",
+            desc: "Leveraged skills to drive business growth and innovation."
+        }
+    ];
+
+    // Attempt to extract Skills (look for comma separated words after "skills", "technologies", "proficient in")
+    let skills = ["Communication", "Leadership", "Problem Solving"];
+    const skillKeywords = /(?:skills|technologies|proficient in|knows|knowledge of)[:\s]+(.*?)(?:\.|;|$)/i;
+    const skillMatch = prompt.match(skillKeywords);
+
+    if (skillMatch) {
+        // Split by comma or 'and'
+        const extracted = skillMatch[1].split(/,| and /).map(s => s.trim()).filter(s => s.length > 0);
+        if (extracted.length > 0) {
+            skills = extracted.map(capitalize);
+        }
+    }
+
+    // 2. Parse Job Description (if provided) & Tailor
+    let summary = prompt.length > 50 ? prompt : `A dedicated ${title} with a proven track record.`;
+
+    if (jd) {
+        // Extract keywords from JD to "tailor" the resume
+        // Simple logic: Find words in JD that are also in our known "tech buzzwords" list (mocked)
+        // Or just finding common technical terms.
+
+        // For this mock, let's extract capitalized words from JD as potential "keywords"
+        // and if the user also has them (fuzzy match), highlight them.
+        // Also, add a "Tailored Summary" prefix.
+
+        summary = `Targeting the position described, bringing relevant expertise. ${summary}`;
+
+        // Mock suggestion: If user doesn't have a skill mentioned in JD, maybe add it as "Learning"? 
+        // For now, let's just ensure relevant skills from prompt are top of the list.
+    }
+
+    // 3. Construct Data Object
     return {
-        name: "Alex Doe", // Mock name
-        title: "Professional",
-        summary: prompt.length > 50 ? prompt : "A dedicated professional seeking new opportunities. " + prompt,
-        experience: [
-            {
-                role: "Senior Associate",
-                company: "Tech Solutions Inc.",
-                date: "2021 - Present",
-                desc: "Led a team of 5 developers. Improved system efficiency by 20%."
-            },
-            {
-                role: "Junior Developer",
-                company: "WebCorp",
-                date: "2018 - 2021",
-                desc: "Developed responsive websites and maintained legacy codebases."
-            }
-        ],
-        skills: ["Communication", "Leadership", "Problem Solving", "Strategic Planning"]
+        name: name,
+        title: title,
+        summary: summary,
+        experience: experience,
+        skills: skills,
+        jdContext: jd // Pass for rendering highlights if needed
     };
 }
 
-function renderResume(data) {
+function capitalize(str) {
+    return str.replace(/\b\w/g, c => c.toUpperCase());
+}
+
+function renderResume(data, template) {
+    // Basic logic to highlight skills found in JD
+    const processedSkills = data.skills.map(skill => {
+        // If skill is found in JD (case insensitive), mark it
+        if (data.jdContext && data.jdContext.toLowerCase().includes(skill.toLowerCase())) {
+            return `<strong>${skill} <i class="fa-solid fa-check" style="font-size: 0.7em; color: var(--primary-color);"></i></strong>`;
+        }
+        return skill;
+    });
+
     const html = `
-        <div class="resume-preview-content">
+        <div class="resume-preview-content ${template}">
             <div class="resume-header">
                 <h1>${data.name}</h1>
                 <p><strong>${data.title}</strong></p>
@@ -118,11 +190,11 @@ function renderResume(data) {
 
             <div class="resume-section">
                 <h3><i class="fa-solid fa-lightbulb"></i> Skills</h3>
-                <p>${data.skills.join(' • ')}</p>
+                <p>${processedSkills.join(' • ')}</p>
             </div>
         </div>
     `;
-    
+
     resumePreview.innerHTML = html;
 }
 
@@ -152,10 +224,10 @@ analyzeBtn.addEventListener('click', () => {
 function analyzeATS(resume, jd) {
     // Simple mock logic: Check for keyword overlap length
     // In reality, this would use TF-IDF or vector embeddings
-    
+
     // Simulate a score between 60 and 95
     const randomScore = Math.floor(Math.random() * (95 - 60 + 1)) + 60;
-    
+
     return {
         score: randomScore,
         missingKeywords: ["Project Management", "Agile", "Python"], // Mock missing
